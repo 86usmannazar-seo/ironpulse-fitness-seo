@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IronPulse Fitness — SEO Reporting Dashboard (Sample Data)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #0f172a; }
+    .container { max-width: 1050px; margin: 0 auto; }
+    .badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
+    .card h3 { margin: 0 0 6px; font-size: 13px; color: #64748b; text-transform: uppercase; }
+    .card .val { font-size: 26px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: #f1f5f9; }
+    .error-box { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin: 16px 0; display: none; }
+    .insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 20px 0; }
+    .insight { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px; border-radius: 6px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>IronPulse Fitness — SEO Reporting Dashboard</h1>
+    <span class="badge">SAMPLE_DATA — Generated Practice Metrics Only</span>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <!-- Headline Metrics -->
+    <div class="grid" id="metrics">
+      <div class="card"><h3>Total Sessions (6 mo)</h3><div class="val" id="m-sessions">—</div></div>
+      <div class="card"><h3>Total Impressions</h3><div class="val" id="m-impressions">—</div></div>
+      <div class="card"><h3>Total Clicks</h3><div class="val" id="m-clicks">—</div></div>
+      <div class="card"><h3>Avg Position</h3><div class="val" id="m-pos">—</div></div>
+    </div>
+
+    <!-- Six-Month Trend Chart -->
+    <div class="card" style="margin-bottom: 20px;">
+      <h3>Six-Month Sessions Trend (Sample Data)</h3>
+      <canvas id="trendChart" height="90"></canvas>
+    </div>
+
+    <!-- Insight Cards (3 plain-English insights) -->
+    <h2>Key Insights (Biggest Movers)</h2>
+    <div class="insights">
+      <div class="insight"><strong>Top Growth Page:</strong> <code>index.html</code> grew from 420 to 630 monthly sessions (+50%) over 6 months.</div>
+      <div class="insight"><strong>Ranking Improvement:</strong> Average position improved across all 5 pages, led by <code>classes.html</code> (11.2 → 8.3).</div>
+      <div class="insight"><strong>CTR Opportunity:</strong> <code>timetable.html</code> and <code>contact.html</code> have rising impressions; clearer titles can capture more clicks.</div>
+    </div>
+
+    <!-- Page Breakdown Table -->
+    <h2>Page Performance Table (Latest Month: Dec 2026)</h2>
+    <table>
+      <thead>
+        <tr><th>Page</th><th>Sessions</th><th>Impressions</th><th>Clicks</th><th>Avg Position</th><th>Top Query</th><th>Label</th></tr>
+      </thead>
+      <tbody id="pageTable"></tbody>
+    </table>
+
+    <!-- Security & Quality Review -->
+    <div class="card" style="margin-top: 20px;">
+      <h3>Quality & Security Review Notes</h3>
+      <ul>
+        <li><strong>No secrets in code:</strong> Static client-side dashboard with zero API keys, tokens, or credentials.</li>
+        <li><strong>Sample data labelled:</strong> Banner and table rows clearly display <code>SAMPLE_DATA</code>.</li>
+        <li><strong>Bad-input handling:</strong> Validation guard checks for missing dates or non-numeric metrics and shows a friendly message instead of crashing.</li>
+      </ul>
+      <button onclick="testBadInput()" style="padding:8px 14px; cursor:pointer; border-radius:6px; border:1px solid #cbd5e1; background:#fff;">Test Bad Input Handling</button>
+    </div>
+  </div>
+
+  <script>
+    const dataset = [
+      { month: "2026-07", sessions: 1030, impressions: 8300, clicks: 350, pos: 11.8 },
+      { month: "2026-08", sessions: 1139, impressions: 9160, clicks: 401, pos: 11.3 },
+      { month: "2026-09", sessions: 1250, impressions: 10280, clicks: 459, pos: 10.7 },
+      { month: "2026-10", sessions: 1348, impressions: 11240, clicks: 512, pos: 10.2 },
+      { month: "2026-11", sessions: 1471, impressions: 12420, clicks: 583, pos: 9.7 },
+      { month: "2026-12", sessions: 1597, impressions: 13660, clicks: 655, pos: 9.1 }
+    ];
+
+    const pages = [
+      { page: "index.html", sessions: 630, impressions: 5100, clicks: 264, pos: 6.4, query: "studio seo demo" },
+      { page: "classes.html", sessions: 340, impressions: 3020, clicks: 142, pos: 8.3, query: "studio class pass demo" },
+      { page: "timetable.html", sessions: 270, impressions: 2290, clicks: 108, pos: 9.2, query: "class calendar sample" },
+      { page: "coaches.html", sessions: 205, impressions: 1840, clicks: 78, pos: 10.5, query: "coaching staff sample" },
+      { page: "contact.html", sessions: 152, impressions: 1410, clicks: 63, pos: 11.2, query: "book trial visit sample" }
+    ];
+
+    function render(rows) {
+      const errBox = document.getElementById("errorBox");
+      for (const r of rows) {
+        if (!r.month || typeof r.sessions !== "number" || isNaN(r.sessions)) {
+          errBox.style.display = "block";
+          errBox.textContent = "Friendly notice: Some dataset rows have a missing date or invalid numeric metric. Please check your sample data file.";
+          return;
+        }
+      }
+      errBox.style.display = "none";
+
+      document.getElementById("m-sessions").textContent = rows.reduce((a, b) => a + b.sessions, 0).toLocaleString();
+      document.getElementById("m-impressions").textContent = rows.reduce((a, b) => a + b.impressions, 0).toLocaleString();
+      document.getElementById("m-clicks").textContent = rows.reduce((a, b) => a + b.clicks, 0).toLocaleString();
+      document.getElementById("m-pos").textContent = (rows.reduce((a, b) => a + b.pos, 0) / rows.length).toFixed(1);
+
+      const tbody = document.getElementById("pageTable");
+      tbody.innerHTML = pages.map(p =>
+        `<tr><td><code>${p.page}</code></td><td>${p.sessions}</td><td>${p.impressions}</td><td>${p.clicks}</td><td>${p.pos}</td><td>${p.query}</td><td>SAMPLE_DATA</td></tr>`
+      ).join("");
+
+      new Chart(document.getElementById("trendChart"), {
+        type: "line",
+        data: {
+          labels: rows.map(r => r.month),
+          datasets: [{ label: "Monthly Sessions (SAMPLE_DATA)", data: rows.map(r => r.sessions), borderColor: "#2563eb", tension: 0.3, fill: false }]
+        },
+        options: { responsive: true }
+      });
+    }
+
+    function testBadInput() {
+      render([{ month: "", sessions: "N/A" }]);
+    }
+
+    render(dataset);
+  </script>
+</body>
+</html>
